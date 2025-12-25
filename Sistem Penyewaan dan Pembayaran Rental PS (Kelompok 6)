@@ -1,0 +1,85 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nama;
+    int pilih, jam;
+    int total = 0;
+
+    cout << "====================================\n";
+    cout << "     SISTEM RENTAL PLAYSTATION\n";
+    cout << "====================================\n";
+
+    cout << "Nama penyewa: ";
+    getline(cin, nama);
+
+    // S2 - Cek ketersediaan PS
+    cout << "\nApakah PS tersedia?\n";
+    cout << "1. Ya\n2. Tidak\nPilih: ";
+    cin >> pilih;
+
+    if (pilih != 1) {
+        cout << "\nPS tidak tersedia. Transaksi dibatalkan.\n";
+        return 0;
+    }
+
+    // Jenis sewa
+    cout << "\nJenis Sewa PS:\n";
+    cout << "1. Main di tempat (7000 / jam)\n";
+    cout << "2. Dibawa pulang (1 hari - Rp50.000, pakai KTP)\n";
+    cout << "Pilih: ";
+    cin >> pilih;
+
+    if (pilih == 1) {
+        cout << "Berapa jam bermain: ";
+        cin >> jam;
+        total += jam * 7000;
+    } else if (pilih == 2) {
+        cout << "KTP ditahan sebagai jaminan.\n";
+        total += 50000;
+    } else {
+        cout << "Pilihan tidak valid.\n";
+        return 0;
+    }
+
+    // Menu makanan & minuman
+    cout << "\nTambahan Makanan & Minuman:\n";
+    cout << "1. Mie instan  - Rp5.000\n";
+    cout << "2. Es teh      - Rp3.000\n";
+    cout << "3. Tidak pesan\n";
+    cout << "Pilih: ";
+    cin >> pilih;
+
+    if (pilih == 1) total += 5000;
+    else if (pilih == 2) total += 3000;
+
+    // Total biaya
+    cout << "\nTotal yang harus dibayar: Rp" << total << endl;
+
+    // Metode pembayaran
+    cout << "\nMetode Pembayaran:\n";
+    cout << "1. ShopeePay\n";
+    cout << "2. QRIS\n";
+    cout << "3. E-Wallet lainnya\n";
+    cout << "Pilih: ";
+    cin >> pilih;
+
+    cout << "\nPembayaran diproses...\n";
+    cout << "Pembayaran berhasil.\n";
+
+    // Pengembalian PS
+    cout << "\nPS dikembalikan.\n";
+    cout << "Apakah kondisi PS baik?\n";
+    cout << "1. Ya\n2. Tidak\nPilih: ";
+    cin >> pilih;
+
+    if (pilih == 2) {
+        cout << "PS rusak. Denda diproses.\n";
+    }
+
+    cout << "\nTransaksi selesai.\n";
+    cout << "Terima kasih, " << nama << ".\n";
+
+    return 0;
+}
